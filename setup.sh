@@ -18,6 +18,11 @@ docker rm -f acidcasino 2>/dev/null || true
 docker run -d \
 	--name acidcasino \
 	--restart unless-stopped \
+	--cap-drop ALL \
+	--security-opt no-new-privileges \
+	--read-only \
+	--tmpfs /tmp \
+	--tmpfs /home/app:uid=10101,gid=10101 \
 	-p ${CASINO_BIND:-127.0.0.1}:20005:20005 \
 	-e CASINO_PROXIES=${CASINO_PROXIES:-1} \
 	-v acidcasino_data:/data \

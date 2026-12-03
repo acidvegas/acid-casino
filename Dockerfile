@@ -15,7 +15,7 @@ COPY acidcasino/ .
 ENV CASINO_DATA_DIR=/data
 ENV PYTHONUNBUFFERED=1
 # Run as an unprivileged user that owns only the data directory
-RUN adduser -D -u 10001 app && mkdir -p /data && chown app:app /data
+RUN adduser -D -u 10101 app && mkdir -p /data && chown app:app /data
 
 # 20005 is the site, 20006 the internal API for other arcade games (never publish it)
 EXPOSE 20005 20006
