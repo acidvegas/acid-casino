@@ -533,8 +533,8 @@ function renderHouse() {
 		bal.classList.add(h.balance < houseLast ? 'down' : 'up');
 	}
 	houseLast = h.balance;
-	const top = h.top, worth = top ? Math.max(top.worth, 100) : 100;
-	const pct = Math.min(100, Math.log10(worth / 100) / Math.log10(h.balance / 100) * 100); // log scale, a straight line would sit at zero for a long time
+	const top = h.top, worth = top ? Math.max(top.worth, 0) : 0;
+	const pct = Math.min(100, worth / h.balance * 100);
 	$('house-fill').style.width = `${Math.max(pct, 1)}%`;
 	$('house').classList.toggle('toppled', !!top && top.worth > h.balance);
 	$('house-note').innerHTML = !top ? 'Get richer than the house to topple it'
