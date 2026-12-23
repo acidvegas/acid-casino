@@ -1840,3 +1840,18 @@ window.addEventListener('resize', () => {
 setInterval(() => { if (me && route.view === 'lobby') loadRanks().catch(() => {}); }, 30000);
 requestAnimationFrame(timers);
 loadMe().catch(() => {});
+
+/* ---------- keep the screen on ---------- */
+
+(function () {
+	if (!navigator.wakeLock) return;
+	let lock = null;
+	function hold() { // the browser lets go when the page is hidden, and some only allow it after a tap
+		if (lock || document.hidden) return;
+		navigator.wakeLock.request('screen').then(function (l) { lock = l; l.addEventListener('release', function () { lock = null; }); }).catch(function () {});
+	}
+	document.addEventListener('visibilitychange', hold);
+	document.addEventListener('click', hold);
+	document.addEventListener('touchend', hold);
+	hold();
+})();
